@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bmjan6hytqg7o"
+path="res://.godot/imported/Exploring The Galaxy.mp3-59bacb4401b5b9d3cecb33cdc1f87cde.mp3str"
+
+[deps]
+
+source_file="res://Assets/Audio/Music/Exploring The Galaxy.mp3"
+dest_files=["res://.godot/imported/Exploring The Galaxy.mp3-59bacb4401b5b9d3cecb33cdc1f87cde.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
