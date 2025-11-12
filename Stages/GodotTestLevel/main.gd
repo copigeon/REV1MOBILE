@@ -2,14 +2,24 @@ extends Node
 
 @export var mob_scene: PackedScene
 var score
+var plugin: Object
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	if Engine.has_singleton("MyGodotPlugin"):
+		plugin = Engine.get_singleton("MyGodotPlugin")
+		if plugin != null:
+			print("Plugin successfully detected")
 	pass
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
+
+func _on_signal_triggered(message_from_android: String):
+	print("ClickMeButton.onSignalTriggered: messageFromAndroid = ", message_from_android)
+
 
 func game_over() -> void:
 	$ScoreTimer.stop()
@@ -26,6 +36,10 @@ func new_game():
 	$HUD.update_score(score)
 	$HUD.show_message("Get Ready")
 	$Music.play()
+	if plugin != null:
+		plugin.showToastInAndroid("Hello from Godot this is working.")
+		var data = plugin.getDataFromAndroid()
+		print("ClickMeButton.Pressed: data = ", data)
 
 
 func _on_mob_timer_timeout() -> void:

@@ -35,6 +35,7 @@ func update_score(score):
 func _on_start_button_pressed() -> void:
 	$StartButton.hide()
 	start_game.emit()
+	
 
 func _on_message_timer_timeout() -> void:
 	$Message.hide()
@@ -42,3 +43,8 @@ func _on_message_timer_timeout() -> void:
 
 func update_accel_x(accel_x):
 	$AccelX.text = str(accel_x)
+
+
+func _on_quit_pressed() -> void:
+	get_tree().quit()
+	pass # Replace with function body.

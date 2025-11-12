@@ -1,7 +1,21 @@
-[gd_scene load_steps=3 format=3 uid="uid://clq5xjtrl24k6"]
+[gd_scene load_steps=4 format=3 uid="uid://clq5xjtrl24k6"]
 
 [ext_resource type="FontFile" uid="uid://bivm5fvw0bp5c" path="res://Assets/Fonts/Xolonium-Regular.ttf" id="1_4c4ce"]
 [ext_resource type="Script" uid="uid://k1ub0vc4jru4" path="res://Common/UI/hud.gd" id="1_ho44w"]
+
+[sub_resource type="GDScript" id="GDScript_ho44w"]
+script/source = "extends Button
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
 
 [node name="HUD" type="CanvasLayer"]
 script = ExtResource("1_ho44w")
@@ -77,5 +91,13 @@ grow_vertical = 0
 theme_override_font_sizes/font_size = 30
 text = "0"
 
+[node name="Quit" type="Button" parent="."]
+offset_right = 72.0
+offset_bottom = 40.0
+action_mode = 0
+text = "Quit"
+script = SubResource("GDScript_ho44w")
+
 [connection signal="pressed" from="StartButton" to="." method="_on_start_button_pressed"]
 [connection signal="timeout" from="MessageTimer" to="." method="_on_message_timer_timeout"]
+[connection signal="pressed" from="Quit" to="." method="_on_quit_pressed"]
